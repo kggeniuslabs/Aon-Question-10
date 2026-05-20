@@ -37,6 +37,8 @@ export default function App() {
   const [errors, setErrors] = useState({});
 
   // Handlers
+
+// Write Your JavaScript Code Here
   const handleOpenModal = () => {
     setFormData({
       name: destination.name,
@@ -44,50 +46,21 @@ export default function App() {
       type: destination.type
     });
     setErrors({});
-    setIsModalOpen(true);
+    
   };
 
   const handleCloseModal = () => {
-    setIsModalOpen(false);
+    
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-
-    // Clear error for this field dynamically if it exists
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
+   
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    const newErrors = {};
-
-    // Validate inputs
-    if (!formData.name.trim()) newErrors.name = 'Destination Name is required';
-    if (!formData.country.trim()) newErrors.country = 'Country is required';
-    if (!formData.type.trim()) newErrors.type = 'Travel Type is required';
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    // Keep image URL fixed to the default and update only editable fields.
-    setDestination({
-      ...formData,
-      imageUrl: DEFAULT_DESTINATION.imageUrl
-    });
-    setIsModalOpen(false);
+    
   };
 
   return (
